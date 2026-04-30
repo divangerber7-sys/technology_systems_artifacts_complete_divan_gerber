@@ -1,0 +1,651 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.mr{text-align:right;}.mn{font-size:12px;font-weight:500;}.mt{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.5rem;}.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.sec{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:155px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}.at{font-size:12px;font-weight:500;margin-bottom:2px;}.ad{font-size:11px;line-height:1.5;}
+.aw{background:var(--color-background-warning);}.aw .abar{background:var(--color-text-warning);}.aw .at,.aw .ad{color:var(--color-text-warning);}
+.ai{background:var(--color-background-info);}.ai .abar{background:var(--color-text-info);}.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}.as2 .abar{background:var(--color-text-success);}.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}.pbg{background:var(--color-text-success);}.pba{background:var(--color-text-warning);}.pbr{background:var(--color-text-danger);}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.chk:last-child{border-bottom:none;}
+.ci{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;font-weight:500;margin-top:1px;}
+.cy{background:var(--color-background-success);color:var(--color-text-success);}
+.cn{background:var(--color-background-danger);color:var(--color-text-danger);}
+.cp{background:var(--color-background-warning);color:var(--color-text-warning);}
+.cb2{flex:1;}.ctl{font-size:12px;font-weight:500;}.cds{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.5;}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.step:last-child{border-bottom:none;}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--color-background-primary);border:1.5px solid #C4933F;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.sb{flex:1;}.st{font-size:12px;font-weight:500;margin-bottom:2px;}
+.sd{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.eval-score{display:inline-flex;align-items:center;justify-content:center;width:32px;height:20px;border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:500;}
+.e5{background:var(--color-background-success);color:var(--color-text-success);}
+.e4{background:#EAF3DE;color:#3B6D11;}
+.e3{background:var(--color-background-warning);color:var(--color-text-warning);}
+.e2{background:#FAEEDA;color:#854F0B;}
+.e1{background:var(--color-background-danger);color:var(--color-text-danger);}
+.en{background:var(--color-background-secondary);color:var(--color-text-secondary);}
+.phase-row{display:flex;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start;}
+.phase-row:last-child{border-bottom:none;}
+.phase-num{width:28px;height:28px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.phase-body{flex:1;}
+.phase-title{font-size:12px;font-weight:500;margin-bottom:3px;}
+.phase-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.phase-meta{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;}
+.ctrl-row{display:flex;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start;}
+.ctrl-row:last-child{border-bottom:none;}
+.ctrl-bar{width:5px;border-radius:2px;align-self:stretch;flex-shrink:0;min-height:24px;}
+.cb-g{background:var(--color-text-success);}
+.cb-a{background:var(--color-text-warning);}
+.cb-r{background:var(--color-text-danger);}
+.ctrl-body{flex:1;}
+.ctrl-name{font-size:12px;font-weight:500;margin-bottom:2px;}
+.ctrl-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4;}
+.access-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.access-row:last-child{border-bottom:none;}
+.access-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;}
+.access-body{flex:1;}
+.access-name{font-size:12px;font-weight:500;}
+.access-role{font-size:10px;color:var(--color-text-secondary);margin-top:1px;}
+.access-perms{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;}
+.perm-chip{padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;}
+.pc-full{background:var(--color-background-danger);color:var(--color-text-danger);}
+.pc-write{background:var(--color-background-warning);color:var(--color-text-warning);}
+.pc-read{background:var(--color-background-info);color:var(--color-text-info);}
+.pc-none{background:var(--color-background-secondary);color:var(--color-text-secondary);}
+.pc-admin{background:#F0EBF8;color:#3F2B7A;}
+.gantt-bar{height:18px;border-radius:3px;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gb-blue{background:var(--color-background-info);color:var(--color-text-info);}
+.gb-teal{background:#E1F5EE;color:#0F6E56;}
+.gb-amber{background:#FAEEDA;color:#854F0B;}
+.gb-green{background:var(--color-background-success);color:var(--color-text-success);}
+.gb-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px dashed var(--color-border-secondary);}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Technology and systems artifacts — GRC technology requirements, vendor evaluation matrix, data governance policy, implementation plan, access register, and IT general controls assessment — Divan Gerber Head of GRC</h2>
+
+<div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">DG</div>
+    <div>
+      <div class="bn">Technology and systems artifacts</div>
+      <div class="bsub">Requirements · Evaluation · Data governance · Implementation · Access · IT controls</div>
+    </div>
+  </div>
+  <div class="mr"><div class="mn">Divan Gerber</div><div class="mt">Head of GRC</div></div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showT('overview')">Overview</div>
+  <div class="nt" onclick="showT('requirements')">Requirements document</div>
+  <div class="nt" onclick="showT('evaluation')">Vendor evaluation</div>
+  <div class="nt" onclick="showT('data-governance')">Data governance policy</div>
+  <div class="nt" onclick="showT('implementation')">Implementation plan</div>
+  <div class="nt" onclick="showT('access')">Access register</div>
+  <div class="nt" onclick="showT('itgc')">IT general controls</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="t-overview" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">Technology and systems artifact index</div>
+      <div class="ps">Documents T-01 to T-06 · Owner: Divan Gerber / IT Manager · Board approved R1.8M GRC platform budget · Technology maturity: 2.3/5 — highest-priority gap in the programme</div>
+    </div>
+    <span class="bdg bg2">6 artifacts</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Tech maturity score</div><div class="mv">2.3</div><div class="md dn">Lowest pillar — priority</div></div>
+    <div class="met"><div class="ml">Platform budget</div><div class="mv">R1.8M</div><div class="md up">Board approved Q2 2025</div></div>
+    <div class="met"><div class="ml">Manual processes</div><div class="mv">80%</div><div class="md dn">Target: automate by Q2 2026</div></div>
+    <div class="met"><div class="ml">Go-live target</div><div class="mv">Jun 26</div><div class="md">Post vendor selection Oct 2025</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Technology artifact register</span><span class="bdg bn2">All 6 documents</span></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Artifact</th><th>Owner</th><th>Approval</th><th>Target</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-01</td><td>GRC technology requirements document</td><td>Divan Gerber / IT</td><td>CEO</td><td>Jul 2025</td><td><span class="bdg bs">Complete</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-02</td><td>GRC platform RFP</td><td>Divan Gerber / IT / Procurement</td><td>CEO</td><td>Aug 2025</td><td><span class="bdg bw">Finalising</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-03</td><td>GRC system selection evaluation matrix</td><td>Divan Gerber / IT</td><td>CEO / ARC</td><td>Oct 2025</td><td><span class="bdg bn2">Planned</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-04</td><td>Data governance policy</td><td>IT / GRC / Privacy Officer</td><td>CEO</td><td>Q4 2025</td><td><span class="bdg bw">Drafting</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-05</td><td>GRC platform implementation plan</td><td>Divan Gerber / IT / Project</td><td>CEO</td><td>Q1 2026 post-selection</td><td><span class="bdg bn2">Planned</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-06</td><td>System access and user privilege register</td><td>IT Manager / GRC</td><td>Divan Gerber</td><td>Quarterly review</td><td><span class="bdg bs">Q2 reviewed</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">T-07</td><td>IT general controls assessment — GRC data integrity</td><td>IT Manager / Risk Manager</td><td>ARC</td><td>Annual</td><td><span class="bdg bs">FY2025 complete</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alrt aw">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Technology is the GRC programme's critical maturity gap</div>
+      <div class="ad">At 2.3/5, technology is 0.8 points below the overall programme average. Approximately 80% of all GRC processes are manual — risk registers in Excel, compliance calendars in Outlook, policy approvals via email, board packs assembled in Word. This creates risk of human error, makes real-time oversight impossible, and prevents the Group from demonstrating systematic controls to regulators. The GRC platform programme is the single highest-impact initiative for FY 2026. Without it, the programme cannot realistically reach a maturity rating above 3.5/5.</div>
+    </div>
+  </div>
+</div>
+
+<!-- REQUIREMENTS DOCUMENT -->
+<div id="t-requirements" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC technology requirements document</div>
+      <div class="ps">Document T-01 · Version 1.0 · Owner: Divan Gerber / IT Manager · CEO approved · July 2025 · Basis for RFP issued August 2025</div>
+    </div>
+    <span class="bdg bs">Complete — Jul 2025</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Current state — technology landscape</span></div>
+    <div class="two" style="margin-bottom:0;">
+      <div>
+        <div class="fld"><div class="fl">Risk register</div><div class="fv">Microsoft Excel — manual, version-controlled by email. No workflow automation. No live KRI alerts. Last edit overwrites history.</div></div>
+        <div class="fld"><div class="fl">Compliance calendar</div><div class="fv">Microsoft Outlook calendar — shared mailbox. No automated deadline alerts. No escalation on missed items. No audit trail.</div></div>
+        <div class="fld"><div class="fl">Policy library</div><div class="fv">SharePoint document library — no approval workflow. No attestation tracking. No automatic review reminders. Version history limited.</div></div>
+        <div class="fld"><div class="fl">Incident register</div><div class="fv">Excel workbook — incidents logged manually post-event. No workflow from detection to resolution. No escalation automation.</div></div>
+      </div>
+      <div>
+        <div class="fld"><div class="fl">Board pack production</div><div class="fv">Word and PowerPoint — assembled manually each quarter. Takes 3–4 days of GRC team time. No live data feeds. Copy-paste from multiple sources.</div></div>
+        <div class="fld"><div class="fl">Action tracker</div><div class="fv">Excel — no automated reminders to action owners. Overdue actions only identified at next GRC Committee meeting.</div></div>
+        <div class="fld"><div class="fl">Regulatory submission tracker</div><div class="fv">Excel — Naledi Pieterse updates manually. No automated alerts for upcoming deadlines. No integration with calendar.</div></div>
+        <div class="fld"><div class="fl">AML monitoring</div><div class="fv">Separate standalone system (WorldCheck + internal TM system). Not integrated with main GRC register.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Must-have functional requirements</span><span class="bdg bd">Non-negotiable</span></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Risk register management</div><div class="cds">Group and BU risk registers with quarterly review workflow, treatment plan tracking, KRI threshold alerts (green/amber/red), and risk owner notifications. Must support 42+ risks across 7 BUs.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Compliance calendar and submission tracker</div><div class="cds">Automated regulatory deadline calendar with configurable advance alerts (90/30/7-day). Submission confirmation workflow. Escalation to Divan Gerber for overdue items. Audit log of all filings.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Policy management lifecycle</div><div class="cds">End-to-end workflow: draft → legal review → approval → publish → attestation tracking → renewal reminder. Must support 47+ policies and evidence of staff attestation for regulatory purposes.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Incident and breach management</div><div class="cds">Incident logging, severity classification, investigation tracking, action management, and regulatory notification workflow. Must link to risk register. Must produce audit trail for FIC/FSCA inspection.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Board and ARC reporting dashboards</div><div class="cds">Real-time executive dashboards with role-based views (Board, ARC, CEO, Head of GRC, HOD). One-click GRC pack generation for quarterly reporting. Chart and tabular exports.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Regulatory universe and obligation mapping</div><div class="cds">Obligation register linked to internal controls and owners. 32+ obligations across 6 frameworks. Automated compliance scoring based on control testing. FSCA, SARB, FIC, and Information Regulator obligation libraries.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Action and finding tracker</div><div class="cds">Centralised action register for audit findings, risk treatment plans, and regulatory remediation. Automated reminder emails to action owners. Overdue items flagged daily to Divan Gerber.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">South African regulatory support</div><div class="cds">SA-specific obligation libraries or configurable framework. SA-based support and data residency preferred. POPIA-compliant data processing. Local language support not required (English sufficient).</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Nice-to-have requirements</span><span class="bdg bw">Weighted in evaluation</span></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">FICA / AML module</div><div class="cds">Integration with or native AML programme management — CDD tracking, STR workflow, sanctions screening log, PEP register. Would reduce standalone WorldCheck dependency.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">Management self-assessment (MSA) workflow</div><div class="cds">Digital MSA form distributed to HODs each quarter, with workflow, sign-off, and auto-escalation for overdue submissions. Replaces email-based process.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">Mobile access</div><div class="cds">Board member and executive access via mobile app or responsive browser interface for dashboard and report review. Not required for full workflow use.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">Predictive analytics</div><div class="cds">AI or statistical models to identify emerging risk patterns from KRI data. Forward-looking scenario analysis. Not required in Phase 1 — FY 2027 horizon.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">Third-party risk management module</div><div class="cds">Vendor due diligence workflow, DDQ management, and third-party risk rating. Would replace Excel-based DDQ process.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="cb2"><div class="ctl">Training and awareness management</div><div class="cds">Compliance training assignment, completion tracking, and CPD recording integrated with HR system. Replaces Excel training register.</div></div></div>
+
+      <div class="sec">Non-functional requirements</div>
+      <div class="fld"><div class="fl">Data residency</div><div class="fv">Preference: SA or EU data hosting. Any offshore processing must comply with POPIA s72. Must support POPIA operator agreement requirements.</div></div>
+      <div class="fld"><div class="fl">Security</div><div class="fv">SOC 2 Type II certified. Encryption at rest and in transit. MFA for all users. Role-based access control. Full audit log of all changes.</div></div>
+      <div class="fld"><div class="fl">Integration</div><div class="fv">API integration with Microsoft 365 (SharePoint, Teams, Outlook). REST API for future integration with investment management system.</div></div>
+      <div class="fld"><div class="fl">Scalability</div><div class="fv">Support 50+ users with concurrent access. Handle 200+ policies, 100+ risks, and 5+ years of historical data without performance degradation.</div></div>
+      <div class="fld"><div class="fl">Support</div><div class="fv">Business hours support (minimum). SA-based or Africa-timezone support preferred. Dedicated implementation consultant during go-live phase.</div></div>
+      <div class="fld"><div class="fl">Total budget</div><div class="fv">Implementation (one-off): R1.8M Board-approved. Ongoing licence: R800K–R1.4M per annum sustainable. Solutions exceeding R2M p.a. will not be shortlisted.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VENDOR EVALUATION -->
+<div id="t-evaluation" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC system selection evaluation matrix</div>
+      <div class="ps">Document T-03 · Planned for October 2025 · Owner: Divan Gerber / IT · CEO and ARC approval required for selection · Structured scoring against 9 criteria</div>
+    </div>
+    <span class="bdg bn2">To be completed Oct 2025</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">How the evaluation matrix works</div>
+      <div class="ad">Each vendor is scored 1–5 against each of the 9 weighted evaluation criteria. The weighted total score out of 100 determines the ranking. The top-scoring vendor above a minimum threshold of 60/100 is recommended to the CEO. The matrix must be completed by a panel of three: Divan Gerber, the IT Manager, and an independent senior user from Finance or Risk. Scores must be documented with written justification. Vendor demonstrations are scored independently before discussion.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Evaluation criteria and weighting</span></div>
+    <table class="tbl">
+      <thead><tr><th>Criterion</th><th>Weight</th><th>What is assessed</th><th>Score 1</th><th>Score 3</th><th>Score 5</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:500;">Functional fit — must-haves</td><td style="font-family:var(--font-mono);">25%</td><td>Coverage of all 8 must-have functional requirements</td><td>Covers &lt;5 requirements</td><td>Covers 6–7 requirements</td><td>Covers all 8 requirements</td></tr>
+        <tr><td style="font-weight:500;">SA regulatory alignment</td><td style="font-family:var(--font-mono);">15%</td><td>SA obligation libraries, FSCA/SARB/FIC framework support, POPIA compliance</td><td>No SA content — must build from scratch</td><td>Partial SA support — some configuration needed</td><td>Native SA regulatory libraries, POPIA-compliant hosting</td></tr>
+        <tr><td style="font-weight:500;">Implementation feasibility</td><td style="font-family:var(--font-mono);">15%</td><td>Go-live timeline, data migration approach, SA implementation resource</td><td>Go-live &gt;12 months, limited SA support</td><td>Go-live 6–9 months, some SA resource</td><td>Go-live &lt;6 months, SA-based implementation team</td></tr>
+        <tr><td style="font-weight:500;">Total cost of ownership</td><td style="font-family:var(--font-mono);">15%</td><td>Implementation cost + annual licence for 3 years</td><td>Above R5M total 3-year cost</td><td>R3M–R5M total 3-year cost</td><td>Below R3M total 3-year cost</td></tr>
+        <tr><td style="font-weight:500;">Reporting and dashboards</td><td style="font-family:var(--font-mono);">10%</td><td>Board pack generation, executive dashboards, export quality</td><td>Basic reports only, no dashboard</td><td>Good dashboards, limited auto-reporting</td><td>Real-time dashboards, one-click board pack generation</td></tr>
+        <tr><td style="font-weight:500;">Security and data residency</td><td style="font-family:var(--font-mono);">10%</td><td>SOC 2 Type II, encryption, MFA, SA or EU hosting</td><td>No SOC 2, offshore hosting</td><td>SOC 2 in progress, EU hosting</td><td>SOC 2 Type II certified, SA hosting option</td></tr>
+        <tr><td style="font-weight:500;">Usability and adoption risk</td><td style="font-family:var(--font-mono);">5%</td><td>UI quality, HOD self-service capability, training burden</td><td>Complex UI — heavy training required</td><td>Adequate UI — moderate training</td><td>Intuitive UI — minimal training for HODs</td></tr>
+        <tr><td style="font-weight:500;">Vendor stability and support</td><td style="font-family:var(--font-mono);">3%</td><td>Company viability, SA client references, support model</td><td>No SA clients, offshore support only</td><td>Limited SA clients, timezone support</td><td>Multiple SA FS clients, SA-timezone support</td></tr>
+        <tr><td style="font-weight:500;">Nice-to-have features</td><td style="font-family:var(--font-mono);">2%</td><td>AML module, MSA workflow, mobile access, TPM, training management</td><td>None of the nice-to-haves</td><td>2–3 nice-to-haves</td><td>4–5 nice-to-haves</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Preliminary vendor comparison — pre-demonstration scores (illustrative)</span></div>
+    <div style="overflow-x:auto;">
+      <table class="tbl" style="min-width:680px;">
+        <thead>
+          <tr>
+            <th>Criterion (weight)</th>
+            <th>MetricStream</th>
+            <th>ServiceNow GRC</th>
+            <th>Riskware (SA)</th>
+            <th>Cura (SA)</th>
+            <th>Archer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-size:11px;">Functional fit (25%)</td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e5">5</div></td></tr>
+          <tr><td style="font-size:11px;">SA regulatory alignment (15%)</td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e2">2</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e2">2</div></td></tr>
+          <tr><td style="font-size:11px;">Implementation feasibility (15%)</td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e2">2</div></td></tr>
+          <tr><td style="font-size:11px;">Total cost of ownership (15%)</td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e2">2</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e1">1</div></td></tr>
+          <tr><td style="font-size:11px;">Reporting and dashboards (10%)</td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e5">5</div></td></tr>
+          <tr><td style="font-size:11px;">Security and data residency (10%)</td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e3">3</div></td></tr>
+          <tr><td style="font-size:11px;">Usability (5%)</td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td></tr>
+          <tr><td style="font-size:11px;">Vendor stability (3%)</td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e5">5</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e5">5</div></td></tr>
+          <tr><td style="font-size:11px;">Nice-to-haves (2%)</td><td><div class="eval-score e4">4</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e3">3</div></td><td><div class="eval-score e2">2</div></td><td><div class="eval-score e4">4</div></td></tr>
+          <tr style="background:var(--color-background-secondary);">
+            <td style="font-size:11px;font-weight:500;">Weighted total score</td>
+            <td><span style="font-family:var(--font-mono);font-weight:500;font-size:13px;">75</span></td>
+            <td><span style="font-family:var(--font-mono);font-weight:500;font-size:13px;">69</span></td>
+            <td><span style="font-family:var(--font-mono);font-weight:500;font-size:13px;color:#3B6D11;">82</span></td>
+            <td><span style="font-family:var(--font-mono);font-weight:500;font-size:13px;">74</span></td>
+            <td><span style="font-family:var(--font-mono);font-weight:500;font-size:13px;color:#A32D2D;">63</span></td>
+          </tr>
+          <tr>
+            <td style="font-size:11px;font-weight:500;">Preliminary ranking</td>
+            <td><span class="bdg bw">2nd</span></td>
+            <td><span class="bdg bn2">4th</span></td>
+            <td><span class="bdg bs">1st</span></td>
+            <td><span class="bdg bw">3rd</span></td>
+            <td><span class="bdg bd">Over budget</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;padding:10px;background:var(--color-background-info);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-info);">Preliminary scores are based on desk research and initial conversations. Final scores will be assigned after formal product demonstrations (Sep–Oct 2025), reference checks with SA financial sector clients, and written RFP responses. Divan Gerber notes that Riskware's SA-native advantage may narrow post-demonstration if MetricStream demonstrates stronger dashboard and reporting capabilities tailored to FSCA reporting requirements.</div>
+  </div>
+</div>
+
+<!-- DATA GOVERNANCE POLICY -->
+<div id="t-data-governance" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Data governance policy</div>
+      <div class="ps">Document T-04 · Draft · Owner: IT Manager / GRC / Privacy Officer · CEO approval target Q4 2025 · Governs all GRC data — quality, ownership, access, retention, and integrity</div>
+    </div>
+    <span class="bdg bw">Draft — Q4 2025</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Why a data governance policy is required now</div>
+      <div class="ad">As the Group prepares to implement a dedicated GRC platform, it must first establish clear rules for how GRC data is owned, classified, maintained, accessed, and retired. Without a data governance policy, the platform implementation will inherit the same data quality problems that exist in the current Excel-based environment. The policy is also a prerequisite for the POPIA data retention schedule (P-05) and the cross-border transfer assessment (P-08), both of which depend on a clear data inventory and classification scheme.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Data classification framework</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:4px;">Class 1 — strictly confidential</div>
+          <div style="font-size:11px;color:var(--color-text-danger);line-height:1.5;">STR files, EDD packages, FIC correspondence, PEP registers, whistleblower case files, individual disciplinary records. Access: MLCO and Head of GRC only. Must be encrypted at rest and in transit. Never emailed unencrypted.</div>
+        </div>
+        <div style="padding:12px;background:var(--color-background-warning);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-warning);margin-bottom:4px;">Class 2 — confidential</div>
+          <div style="font-size:11px;color:var(--color-text-warning);line-height:1.5;">Risk register detail, compliance opinions, audit findings, incident reports, board papers, regulatory correspondence. Access: GRC team, Board members, named HODs where relevant. Must not be shared externally without Head of GRC approval.</div>
+        </div>
+        <div style="padding:12px;background:var(--color-background-info);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-info);margin-bottom:4px;">Class 3 — internal use</div>
+          <div style="font-size:11px;color:var(--color-text-info);line-height:1.5;">Policies and procedures, training records, compliance calendars, KRI dashboards, approved submissions. Access: all staff. Can be shared within the Group. Must not be published externally without approval.</div>
+        </div>
+        <div style="padding:12px;background:var(--color-background-success);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-success);margin-bottom:4px;">Class 4 — public</div>
+          <div style="font-size:11px;color:var(--color-text-success);line-height:1.5;">Published MDDs, client privacy notices, PAIA manual, public regulatory filings. Approved for external publication. No access restrictions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Data ownership framework</span></div>
+      <div class="blk"><div class="bt2">Principle — every data set has a named owner</div><div class="bb">No GRC data asset may exist without a named Data Owner responsible for its accuracy, currency, and access control. The Data Owner is accountable to Divan Gerber. The Data Owner is not the IT Manager — IT is the custodian, not the owner.</div></div>
+      <div class="fld"><div class="fl">Risk register data</div><div class="fv">Owner: Thabo Mokoena (Risk Manager). Responsible for quarterly refresh, treatment plan updates, and KRI accuracy. Custodian: IT (system).</div></div>
+      <div class="fld"><div class="fl">Compliance obligation data</div><div class="fv">Owner: Naledi Pieterse (Compliance Officer). Responsible for regulatory universe currency and submission tracking. Custodian: IT (system).</div></div>
+      <div class="fld"><div class="fl">Policy library</div><div class="fv">Owner: Sibongile Mthembu (Governance Analyst). Responsible for version control, approval status, and review dates. Custodian: IT (SharePoint).</div></div>
+      <div class="fld"><div class="fl">AML and CDD data</div><div class="fv">Owner: Kagiso Dlamini (MLCO). Class 1 data — highest access restrictions. Responsible for CDD record accuracy and completeness. Custodian: AML system.</div></div>
+      <div class="fld"><div class="fl">POPIA and privacy data</div><div class="fv">Owner: Naledi Pieterse (Privacy Officer role). Responsible for PIIA accuracy and data subject request records. Custodian: IT.</div></div>
+      <div class="fld"><div class="fl">Incident and case files</div><div class="fv">Owner: Divan Gerber. Responsible for case file completeness and audit trail integrity. Class 1–2 depending on nature of incident.</div></div>
+
+      <div class="sec">Data quality standards</div>
+      <div class="fld"><div class="fl">Accuracy</div><div class="fv">Data owners certify accuracy of their data set at each quarterly MSA. Errors must be corrected within 5 business days of identification.</div></div>
+      <div class="fld"><div class="fl">Completeness</div><div class="fv">No mandatory fields may be left blank in any GRC system. Incomplete records are flagged in the data quality dashboard and escalated to the data owner weekly.</div></div>
+      <div class="fld"><div class="fl">Currency</div><div class="fv">Risk register refreshed quarterly. Compliance calendar updated within 5 business days of any regulatory change. KRIs updated by the 5th of each month. Stale data (not reviewed within defined periods) auto-flagged for owner action.</div></div>
+      <div class="fld"><div class="fl">Consistency</div><div class="fv">Single source of truth for each data element — no parallel spreadsheets or shadow registers. Where a data element is used in multiple reports, all must draw from the same source system.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPLEMENTATION PLAN -->
+<div id="t-implementation" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">GRC platform implementation plan</div>
+      <div class="ps">Document T-05 · To be finalised post vendor selection (Oct 2025) · Owner: Divan Gerber / IT / Project Manager · Go-live target: June 2026 · Phased rollout</div>
+    </div>
+    <span class="bdg bn2">Planned — post-selection</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Implementation timeline — 8-month phased plan</span></div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:11px;">
+        <thead>
+          <tr>
+            <th style="padding:6px 8px;text-align:left;background:var(--color-background-secondary);font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;border-bottom:0.5px solid var(--color-border-secondary);">Phase / module</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Nov</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Dec</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Jan</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Feb</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Mar</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Apr</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">May</th>
+            <th style="padding:6px 4px;text-align:center;background:var(--color-background-secondary);font-size:10px;font-weight:500;border-bottom:0.5px solid var(--color-border-secondary);">Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 0 — foundation</td><td colspan="2"><div class="gantt-bar gb-gray">Project setup · data migration planning · vendor onboarding</div></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 1 — risk register</td><td></td><td colspan="3"><div class="gantt-bar gb-blue">Risk register · KRI module · risk owner workflows</div></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 2 — compliance calendar</td><td></td><td></td><td colspan="3"><div class="gantt-bar gb-teal">Compliance calendar · obligation register · submission tracker</div></td><td></td><td></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 3 — policy management</td><td></td><td></td><td></td><td colspan="3"><div class="gantt-bar gb-amber">Policy library · approval workflows · attestation tracking</div></td><td></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 4 — incidents and actions</td><td></td><td></td><td></td><td></td><td colspan="2"><div class="gantt-bar gb-blue">Incident management · action tracker · audit trail</div></td><td></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 5 — dashboards and reporting</td><td></td><td></td><td></td><td></td><td></td><td colspan="2"><div class="gantt-bar gb-teal">Board dashboards · KRI dashboard · auto board pack</div></td><td></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-weight:500;">Phase 6 — UAT and go-live</td><td></td><td></td><td></td><td></td><td></td><td></td><td colspan="2"><div class="gantt-bar gb-green">UAT · training · parallel run · full go-live June 2026</div></td></tr>
+          <tr><td style="padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);">Staff training (throughout)</td><td colspan="8"><div class="gantt-bar gb-gray" style="width:100%;">System training ongoing — GRC team (all phases) · HOD dashboards (Phase 5)</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Phase 1 — risk register (detail)</span><span class="bdg bi">First module</span></div>
+      <div class="phase-row"><div class="phase-num">1</div><div class="phase-body"><div class="phase-title">Data migration — risk register from Excel</div><div class="phase-desc">All 42 current risks imported into the platform. Risk metadata (owner, category, likelihood, impact, treatment plan, KRI links) mapped to platform fields. Historical risk data (3 years) imported where practical.</div><div class="phase-meta"><span class="bdg bn2">Owner: Thabo Mokoena</span><span class="bdg bn2">Target: Jan 2026</span></div></div></div>
+      <div class="phase-row"><div class="phase-num">2</div><div class="phase-body"><div class="phase-title">KRI configuration and threshold alerts</div><div class="phase-desc">All 24 KRIs configured in the platform with green/amber/red thresholds. Automated email alerts to Risk Manager and Head of GRC on threshold breach. Monthly dashboard auto-populated from KRI feeds.</div><div class="phase-meta"><span class="bdg bn2">Owner: IT / Risk Manager</span><span class="bdg bn2">Target: Feb 2026</span></div></div></div>
+      <div class="phase-row" style="border-bottom:none;"><div class="phase-num">3</div><div class="phase-body"><div class="phase-title">Risk owner workflow and quarterly review cycle</div><div class="phase-desc">HOD risk review workflow configured — quarterly review reminder, update, and sign-off in platform. GRC challenge workflow enables Thabo Mokoena to query ratings without email. Escalation to Divan Gerber automated.</div><div class="phase-meta"><span class="bdg bn2">Owner: Divan Gerber</span><span class="bdg bn2">Target: Feb 2026</span></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Go-live readiness criteria</span></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">All current Excel data migrated and validated</div><div class="cds">Risk Manager and Compliance Officer sign off on data accuracy before any Excel decommissioning. Parallel run for 4 weeks before Excel retirement.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">All GRC team trained — system competency test passed</div><div class="cds">Each GRC team member completes system training and passes a competency assessment before go-live. Vendor provides training sessions.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">HOD dashboards configured and demonstrated</div><div class="cds">All 7 HOD views configured. Divan Gerber demonstrates dashboard to each HOD before go-live. HOD sign-off on their view.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Board and ARC dashboard tested</div><div class="cds">One complete simulated ARC report produced from the platform before go-live. ARC Chair (Dr. N. Sithole) provides feedback.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Data governance policy approved</div><div class="cds">Data governance policy (T-04) approved by CEO before platform go-live. Access controls, classification labels, and retention rules configured in the platform.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="cb2"><div class="ctl">Business continuity — platform failure procedure</div><div class="cds">If the GRC platform is unavailable for more than 4 hours, GRC reverts to Excel backups maintained weekly. Recovery procedure documented and tested.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS REGISTER -->
+<div id="t-access" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">System access and user privilege register</div>
+      <div class="ps">Document T-06 · Quarterly review · Owner: IT Manager / Divan Gerber · Covers all GRC-relevant systems · Role-based access enforced · Q2 2025 reviewed and confirmed</div>
+    </div>
+    <span class="bdg bs">Q2 2025 reviewed</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Access control principles</div>
+      <div class="ad">All access to GRC systems is governed by the principle of least privilege — users receive only the minimum access required to perform their role. Access is role-based, not individual-based. Access is provisioned by IT on written request from the user's line manager and reviewed quarterly. Any access not used in 90 days is automatically flagged for revocation. Privileged access (admin rights) is restricted to IT Manager and requires dual approval from Divan Gerber.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">GRC system access register — all current users</span></div>
+    <div style="margin-bottom:10px;overflow-x:auto;">
+      <table class="tbl" style="min-width:780px;">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Risk register</th>
+            <th>Compliance system</th>
+            <th>AML / CDD system</th>
+            <th>Policy library</th>
+            <th>Incident register</th>
+            <th>Board dashboards</th>
+            <th>Admin rights</th>
+            <th>Last reviewed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">DG</div>Divan Gerber</div></td>
+            <td style="font-size:11px;">Head of GRC</td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">TM</div>Thabo Mokoena</div></td>
+            <td style="font-size:11px;">Risk Manager</td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">NP</div>Naledi Pieterse</div></td>
+            <td style="font-size:11px;">Compliance Officer</td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">KD</div>Kagiso Dlamini</div></td>
+            <td style="font-size:11px;">MLCO</td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:#EAF3DE;color:#3B6D11;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">SM</div>S. Mthembu</div></td>
+            <td style="font-size:11px;">Governance Analyst</td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-full">Full</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:var(--color-background-secondary);color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">RA</div>Risk Analysts ×2</div></td>
+            <td style="font-size:11px;">Risk Analyst</td>
+            <td><span class="perm-chip pc-write">Write</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div style="width:24px;height:24px;border-radius:50%;background:#F0EBF8;color:#3F2B7A;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;">IT</div>IT Manager</div></td>
+            <td style="font-size:11px;">System custodian</td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-read">Read</span></td>
+            <td><span class="perm-chip pc-none">None</span></td>
+            <td><span class="perm-chip pc-admin">Admin</span></td>
+            <td style="font-size:11px;">Jun 2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:20px;font-size:10px;background:var(--color-background-danger);color:var(--color-text-danger);">Full</span>Create · read · update · delete · approve</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:20px;font-size:10px;background:var(--color-background-warning);color:var(--color-text-warning);">Write</span>Create · read · update</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:20px;font-size:10px;background:var(--color-background-info);color:var(--color-text-info);">Read</span>View only</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:20px;font-size:10px;background:#F0EBF8;color:#3F2B7A;">Admin</span>System configuration · user management</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:20px;font-size:10px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);">None</span>No access</span>
+    </div>
+  </div>
+</div>
+
+<!-- IT GENERAL CONTROLS -->
+<div id="t-itgc" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">IT general controls assessment — GRC data integrity</div>
+      <div class="ps">Document T-07 · FY 2025 assessment · Owner: IT Manager / Risk Manager · ARC reviewed · Covers controls relevant to integrity and reliability of GRC data</div>
+    </div>
+    <span class="bdg bs">FY2025 complete</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">Scope — why GRC-specific ITGC matters</div>
+      <div class="ad">IT General Controls (ITGCs) are the foundational controls that ensure IT systems process data reliably, are protected from unauthorised access, and can recover from failures. For the GRC programme, ITGCs are critical because: (1) risk register and compliance data used in Board reporting must be accurate and tamper-proof; (2) AML and CDD data must meet FICA evidentiary standards; and (3) POPIA requires that personal information be protected by appropriate security measures. This assessment focuses on the 5 ITGC domains most material to GRC data integrity.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">ITGC assessment — 5 domains</span></div>
+
+    <div class="sec">Domain 1 — access to programs and data</div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">User access provisioning and deprovisioning</div><div class="ctrl-desc">Formal access request process in place. Access provisioned within 2 business days of approved request. Departing staff access revoked on day of departure or notice (system-enforced via HR-IT link). Q2 2025 audit: 0 instances of access retained post-departure.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Multi-factor authentication — all external-facing systems</div><div class="ctrl-desc">MFA enforced on Microsoft 365 (including SharePoint), AML monitoring system, WorldCheck portal, and SARB submission portal. Q2 test: 100% of external-facing GRC systems require MFA. No exceptions granted.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Privileged access management</div><div class="ctrl-desc">Admin rights restricted to IT Manager. Any admin action requires dual approval from Divan Gerber. Privileged access sessions logged and reviewed monthly by IT Manager. Q2 2025: 2 admin sessions — both approved and documented.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-a"></div><div class="ctrl-body"><div class="ctrl-name">Quarterly access review — GRC systems</div><div class="ctrl-desc">Quarterly user access review completed for Q1 and Q2 2025. One dormant account identified and revoked (Q1). Minor gap: access review scope does not yet include the WorldCheck portal — IT Manager to add in Q3 review cycle.</div></div><span class="bdg bw">Adequate — minor gap</span></div>
+
+    <div class="sec">Domain 2 — change management</div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">IT change management procedure — formal approval</div><div class="ctrl-desc">All changes to GRC-relevant systems require a change request (CR) approved by the IT Manager and documented. Emergency changes require post-implementation review within 5 business days. FY2025 YTD: 12 CRs processed — all documented. No unauthorised changes detected.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Pre-production testing — all system changes</div><div class="ctrl-desc">Changes tested in a staging environment before production deployment. User acceptance testing (UAT) sign-off required from the relevant data owner. CR-2025-047 (R1M MLCO gate — RCF-2025-007 remediation) tested and documented before go-live.</div></div><span class="bdg bs">Effective</span></div>
+
+    <div class="sec">Domain 3 — computer operations</div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Automated backup — daily with weekly restore test</div><div class="ctrl-desc">All GRC data (SharePoint, AML system, risk register Excel) backed up daily to an encrypted offsite location. Weekly restore test — recovery time objective (RTO) confirmed at 4 hours. Recovery point objective (RPO): 24 hours. FY2025 restore tests: 0 failures.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">System availability monitoring — uptime alerts</div><div class="ctrl-desc">24/7 automated monitoring of GRC-critical systems. Alert to IT Manager and on-call engineer within 5 minutes of unplanned outage. FY2025 uptime: 99.7% for SharePoint, 99.9% for AML system. 0 unplanned outages lasting more than 2 hours.</div></div><span class="bdg bs">Effective</span></div>
+
+    <div class="sec">Domain 4 — security incident response</div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-a"></div><div class="ctrl-body"><div class="ctrl-name">Cyber Incident Response Plan</div><div class="ctrl-desc">IRP documented but not tested in 18 months. Tabletop exercise planned for July 2025 as part of the IRP refresh (remediation action from internal audit finding AF-2025-01). Current IRP does not incorporate POPIA 72-hour notification workflow — must be added in the refresh.</div></div><span class="bdg bw">Weak — refresh due 31 Jul 2025</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Security patching — critical patches within 7 days</div><div class="ctrl-desc">Critical security patches applied within 7 days of release for all GRC-critical systems. Patch log reviewed monthly by IT Manager. Q2 2025 patch compliance rate: 97%. 2 minor delays (non-critical) — documented and resolved within 14 days.</div></div><span class="bdg bs">Effective</span></div>
+
+    <div class="sec">Domain 5 — data integrity controls</div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Data validation — input controls on GRC systems</div><div class="ctrl-desc">Mandatory field enforcement on CDD form (v4.2) and AML system — cannot submit with blank mandatory fields. Risk register: mandatory owner, due date, and treatment plan fields. Validation rules reviewed and confirmed during Q2 control testing.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-g"></div><div class="ctrl-body"><div class="ctrl-name">Audit trail — immutable change logs on GRC records</div><div class="ctrl-desc">AML system maintains an immutable audit log of all record changes (who, what, when). SharePoint version history enabled for all GRC documents. Risk register changes logged with user ID and timestamp. Audit logs retained for 7 years per regulatory requirements.</div></div><span class="bdg bs">Effective</span></div>
+    <div class="ctrl-row"><div class="ctrl-bar cb-a"></div><div class="ctrl-body"><div class="ctrl-name">Data quality monitoring — GRC data accuracy</div><div class="ctrl-desc">No automated data quality monitoring in place for the Excel-based risk register — data quality is dependent on manual quarterly reviews. This gap will be addressed by the GRC platform implementation which will include automated data quality dashboards and stale data alerts. Compensating control: quarterly MSA process requires HOD certification of data accuracy.</div></div><span class="bdg bw">Adequate — platform will remediate</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">ITGC assessment summary</span></div>
+    <table class="tbl">
+      <thead><tr><th>Domain</th><th>Controls assessed</th><th>Effective</th><th>Adequate</th><th>Weak</th><th>Domain rating</th></tr></thead>
+      <tbody>
+        <tr><td>Access to programs and data</td><td>4</td><td>3</td><td>1</td><td>0</td><td><span class="bdg bs">Strong — 4.0/5</span></td></tr>
+        <tr><td>Change management</td><td>2</td><td>2</td><td>0</td><td>0</td><td><span class="bdg bs">Excellent — 4.5/5</span></td></tr>
+        <tr><td>Computer operations</td><td>2</td><td>2</td><td>0</td><td>0</td><td><span class="bdg bs">Excellent — 4.8/5</span></td></tr>
+        <tr><td>Security incident response</td><td>2</td><td>1</td><td>0</td><td>1</td><td><span class="bdg bw">Adequate — 3.2/5</span></td></tr>
+        <tr><td>Data integrity controls</td><td>3</td><td>2</td><td>1</td><td>0</td><td><span class="bdg bs">Strong — 4.0/5</span></td></tr>
+        <tr style="background:var(--color-background-secondary);"><td style="font-weight:500;">Overall ITGC rating</td><td>13</td><td>10 (77%)</td><td>2 (15%)</td><td>1 (8%)</td><td><span class="bdg bs">Strong — 4.1/5</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:10px;padding:10px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-success);">Overall ITGC position is strong, providing a sound foundation for GRC data integrity. The single weak control (IRP) is being remediated by 31 July 2025. The data quality monitoring gap will be addressed by the GRC platform implementation in H1 2026. ARC can place reasonable reliance on the integrity of data reported from GRC systems.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showT(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('t-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
